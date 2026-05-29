@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruleta Aleatoria</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <div class="panel">
+
+            <h1>Ruletazo </h1>
+
+            <textarea id="opciones" placeholder="Ingrese los participantes"></textarea>
+
+            <button onclick="crearRuleta()">
+                Crear Ruleta
+            </button>
+
+            <div class="resultado-container">
+
+                <h2>Resultado:</h2>
+
+                <div id="resultado">
+                    ---
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="ruleta-area">
+
+            <div class="flecha"></div>
+
+            <div class="ruleta-container">
+
+                <div class="ruleta" id="ruleta">
+
+                    <div class="centro"></div>
+
+                </div>
+
+            </div>
+
+            <button class="btn-girar" onclick="girarRuleta()">
+                GIRAR
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="modal" id="modal">
+
+    <div class="modal-contenido">
+
+        <h2>🎉 Resultado</h2>
+
+        <div class="ganador-box">
+
+            <span id="ganadorTexto">
+                ---
+            </span>
+
+        </div>
+
+        <div class="botones-modal">
+
+            <button type="button" onclick="eliminarGanador()">
+                Eliminar
+            </button>
+
+            <button type="button" onclick="cerrarModal()">
+                Cerrar
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+    <script src="script.js"></script>
+
+    <footer>
+        Developed by Natto Barrera
+    </footer>
+
+</body>
+
+</html>
