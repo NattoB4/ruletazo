@@ -1,11 +1,8 @@
 const ruleta = document.getElementById("ruleta");
 const resultado = document.getElementById("resultado");
 
-const modal =
-    document.getElementById("modal");
-
-const ganadorTexto =
-    document.getElementById("ganadorTexto");
+const modal = document.getElementById("modal");
+const ganadorTexto = document.getElementById("ganadorTexto");
 
 let opciones = [];
 let grados = 0;
@@ -25,11 +22,10 @@ const colores = [
 
 function crearRuleta() {
 
-    ruleta.innerHTML =
-        `<div class="centro"></div>`;
+    // Limpiar la ruleta
+    ruleta.innerHTML = `<div class="centro"></div>`;
 
-    const texto =
-        document.getElementById("opciones").value;
+    const texto = document.getElementById("opciones").value;
 
     opciones = texto
         .split("\n")
@@ -43,6 +39,7 @@ function crearRuleta() {
 
     const angulo = 360 / opciones.length;
 
+    // Crear los colores de la ruleta
     let gradiente = "conic-gradient(";
 
     opciones.forEach((opcion, index) => {
@@ -65,22 +62,19 @@ function crearRuleta() {
 
     ruleta.style.background = gradiente;
 
+    // Crear los nombres
     opciones.forEach((opcion, index) => {
 
-        const textoElemento =
-            document.createElement("div");
+        const textoElemento = document.createElement("div");
 
         textoElemento.classList.add("segmento-texto");
 
-        const rotacion =
-            angulo * index + angulo / 2;
+        const rotacion = (angulo * index) + (angulo / 2);
 
-        textoElemento.style.transform =
-            `
-            rotate(${rotacion}deg)
-            translate(180px)
-            rotate(90deg)
-            `;
+        textoElemento.style.setProperty(
+            "--rotacion",
+            `${rotacion}deg`
+        );
 
         textoElemento.innerHTML = opcion;
 
@@ -90,6 +84,7 @@ function crearRuleta() {
 
 }
 
+
 function girarRuleta() {
 
     if (opciones.length === 0) {
@@ -97,25 +92,29 @@ function girarRuleta() {
         return;
     }
 
-    const extra =
-        Math.floor(Math.random() * 360);
+    const extra = Math.floor(Math.random() * 360);
 
     grados += 3600 + extra;
 
-    ruleta.style.transform =
-        `rotate(${grados}deg)`;
+    ruleta.style.transform = `rotate(${grados}deg)`;
 
     setTimeout(() => {
 
         const angulo = 360 / opciones.length;
 
-        const rotacionFinal =
-            (360 - (grados % 360) + 250) % 360;
+        /*
+         * La flecha está arriba.
+         * En CSS, 0 grados corresponde a la parte superior.
+         *
+         * Calculamos qué posición original de la ruleta
+         * quedó debajo de la flecha.
+         */
+        const posicionFinal =
+            (360 - (grados % 360)) % 360;
 
         const index =
-            Math.floor(
-                (rotacionFinal + angulo / 2) / angulo
-            ) % opciones.length;
+            Math.floor(posicionFinal / angulo) %
+            opciones.length;
 
         resultado.innerHTML =
             `🎉 ${opciones[index]}`;
@@ -129,19 +128,21 @@ function girarRuleta() {
 
 }
 
+
 function cerrarModal() {
 
     modal.style.display = "none";
 
 }
 
+
 function eliminarGanador() {
 
-    const ganador =
-        ganadorTexto.innerHTML;
+    const ganador = ganadorTexto.innerHTML;
 
-    opciones =
-        opciones.filter(op => op !== ganador);
+    opciones = opciones.filter(
+        op => op !== ganador
+    );
 
     document.getElementById("opciones").value =
         opciones.join("\n");
@@ -149,4 +150,5 @@ function eliminarGanador() {
     crearRuleta();
 
     cerrarModal();
+
 }
